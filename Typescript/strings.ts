@@ -78,6 +78,72 @@ console.log(str1.substring(2,9))
 console.log(str1.substring(9,2))
 
 
+// 9. startsWith(string) - It checks if the string is starting with the specified string
+// or character and return us the boolean value
+
+console.log(str1.startsWith("p"))
+console.log(str1.startsWith("Welcome"))
+
+
+// let str1 = "Welcome to Typescript"
+
+// 10. endsWith(string) - It checks if the string is ending with the specified string
+// or character and return us the boolean value
+
+
+// 11. toUpperCase() - It converts the string to upper case leter ad return us 
+// a new string
+
+let str0 = "This is a Typescript"
+
+console.log(str0)
+console.log(str0.toUpperCase())
+
+// 12. toLowerCase() - It converts the string to lower case leter ad return us 
+// a new string
+
+console.log(str0.toLowerCase())
+
+let str5 = "   This is an element   "
+
+console.log(str5.trim() == "This is an element");
+
+
+// 13. trim() - It removes the leading and trailing whitespace from a string
+// and return a new string
+
+console.log(str5.length)
+console.log(str5.trim().length)
+
+// 14. trimStart() - It removes the leading whitespace from a string
+// and return a new string
+
+console.log(str5.trimStart().length);
+
+
+// 15. trimEnd() - It removes the trailing whitespace from a string
+// and return a new string
+console.log(str5.trimEnd().length);
+
+// 16. split(separator) - Splits the string into an array of substring based 
+// on the specified separator
+
+let str6 = "Apple Banana Mango Orange"
+console.log(str6.split(" "));
+
+let email = "praveen@qamitra.com"
+
+console.log(email.split("@")[1].split(".")[0]);
+
+// Objects - 
+// Class/Inheritance 
+
+// Playwright - npm init playwright
+
+
+
+
+
 
 
 
