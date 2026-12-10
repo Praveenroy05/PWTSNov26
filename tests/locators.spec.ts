@@ -126,6 +126,9 @@ AXES - xpath
 
 4. Moving from one sibling to another sibling
 
+<label for="password">Password</label> - preceding-sibling for <input>
+<input type="password" name="password" id="password"> - following-sibling for <label>
+
 Syntax:
 
 //tagname[@attribute='value']/following-sibling::tagname[@attribute='value']
@@ -147,13 +150,15 @@ Syntax:
 Syntax:
 
  1. By using exact text value of an element
+
 //* or tagname[text()='Exact text value of an element']
 
 //h2[text()='Test login']
 
+
 // 2. By using partial text value of an element
 
-//* or tagname[contains(text(), 'Partial text value of an element')]
+//* or tagname[contains(text(), 'partial text value of an element')]
 
 //*[contains(text(), 'negative LogIn tests')]
 
@@ -169,6 +174,8 @@ count(//div) - Total number of element matching with div as a tagname
 Assignment - Practice 20 different locators by following all the above 4 properties
 
 Assignment 2 - To write the locator to find out the value of CPU% for Firefox
+
+https://testautomationpractice.blogspot.com/
 
 
 
@@ -213,13 +220,14 @@ count(//th[text()='CPU (%)']/preceding-sibling::th) - 4
 
 //td[text()='Chrome']/following-sibling::td[count(//th[text()='CPU (%)']/preceding-sibling::th)]
 
-Note: Whenever you write a locator by using CSS Selector or XPATH, we will use:
+NOTE: Whenever you write a locator by using CSS Selector or XPATH, we will use:
 page.locator("css selector or xpath")
 
-
-
+----------------------------------------------------------------------------------
 
 3. Playwright getBy Locators
+----------------------------------------------------------------------------------
+
 
 1. page.getByRole()
 2. page.getByText()
@@ -234,10 +242,12 @@ page.locator("css selector or xpath")
 page.getByRole() to locate by explicit and implicit accessibility attributes.
 page.getByText() to locate by text content.
 page.getByLabel() to locate a form control by associated label's text.
-page.getByPlaceholder() to locate an input by placeholder.
-page.getByAltText() to locate an element, usually image, by its text alternative.
-page.getByTitle() to locate an element by its title attribute.
-page.getByTestId() to locate an element based on its data-testid attribute (other attributes can be configured).
+page.getByPlaceholder() to locate an input by placeholder as an attribute.
+page.getByAltText() to locate an element, usually image, by its text 
+alternative ("alt" as an attibute).
+
+page.getByTitle() to locate an element by its "title" as an attribute.
+page.getByTestId() to locate an element based on its "data-testid" attribute (other attributes can be configured).
     
 1. page.getByRole() - 
 
