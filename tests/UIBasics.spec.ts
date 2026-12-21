@@ -55,6 +55,56 @@ test("Login into application", async ({page})=>{
     await expect(page.locator("h1.post-title")).toContainText("Successfully")
     await expect(page.getByText("Log out", {exact:true})).toBeVisible()
 
+})
+
+test("Handling radio button and checkbox", async ({page})=>{
+    await page.goto("https://testautomationpractice.blogspot.com/")
+
+    // click() -  Click on an element
+    // check() - It validates if the element is already checked/selected, 
+    // if it is not selected then it click on the element
+    
+    // uncheck() - It validates if the element is not already checked/selected, 
+    // if it is selected then it click on the element
+
+
+    await page.getByRole("radio", {name:'Female'}).click()
+    // toBeChecked() - Which validates if the element is checked or not
+    await expect(page.getByRole("radio", {name:'Female'})).toBeChecked()
+
+    await page.getByRole('checkbox', {name:'Monday'}).check()
+    await expect(page.getByRole('checkbox', {name:'Monday'})).toBeChecked()
+
+    await page.getByRole('checkbox', {name:'Monday'}).uncheck()
+    await expect(page.getByRole('checkbox', {name:'Monday'})).not.toBeChecked()
+
+    // Write the logic to click on all the checkboxes
+    // count() - Which will return the total number of matching element
+
+})
+
+
+// get the text value of an element/multiple elements
+
+test("Get the text from an element", async ({page})=>{
+    await page.goto("https://testautomationpractice.blogspot.com/")
+    // textContent() - return the text value from the matching element even
+    // if the element is not visible on the page
+
+    // innerText() - return the text value only from visible element on the page
+
+
+
+    const text = await page.locator("h1.title").textContent()
+    console.log(text)
+
+    // allTextContents()
+    // allInnerTexts()
+
+    const allTexts = await page.locator("h2.title").allInnerTexts()
+    console.log(allTexts)
+    
+    
 
 })
 
