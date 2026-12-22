@@ -18,3 +18,66 @@
 // 2. NON select tag - div, span, li, ul,......
 
 
+// 1. DD developed using <select> tag
+// Step by step procedure to handle this
+
+// 1. Launch the url
+// 2. Locate the drop down element by writing the locator
+// 3. Get the values/option from the drop down by using - selectOption("value as an attribute")
+    // It also accepts 3 different optional parameter - {value, or label or index}
+
+// Example: page.locator("").selectOption("AL")
+// selectOption({value: "AL"} or {label: "India"} or {index:13})
+
+// 4. If the DD is multi-select - selectOption(["AS", "BS", "CS"])
+// selectOption(["AL", {value: "AL"} , {label: "India"} , {index:13}])
+// index starts with 0.
+
+//****************************************************************** */
+
+
+// 2. DD developed using NON <select> tag
+// Step by step procedure to handle this
+
+
+// 1. Launch the url
+// 2. Locate and click on the drop down element
+// 3. Locate the option that we are trying to select from the drop down
+// 4. Click on the identified element in the step -3
+
+//****************************************************************** */
+
+
+import {test, expect} from '@playwright/test'
+
+test("Handling the DD developed using select tag", async ({page})=>{
+    await page.goto("https://practice.expandtesting.com/dropdown")
+
+    const countryDD = page.locator("#country")
+
+    await countryDD.selectOption("AO")
+    // assertion - toHaveValue("value")
+    await expect(countryDD).toHaveValue("AO")
+
+    await countryDD.selectOption({value:'BS'})
+    
+    await countryDD.selectOption({label:'Austria'})
+    await expect(countryDD).toHaveValue("AT")
+
+    await countryDD.selectOption({index: 151})
+
+    // Multi-select
+
+    await page.goto("https://demoqa.com/select-menu")
+
+    const carDD = page.locator("#cars")
+
+    await carDD.selectOption(["saab", "audi"])
+    await expect(carDD).toHaveValues(["saab", "audi"])
+
+    await carDD.selectOption([{value:'volvo'}, {label:'Opel'}, {index: 3}])
+   
+})
+
+// Assignment - 2:
+// Complete the test case for DD - NON select - https://demoqa.com/select-menu
