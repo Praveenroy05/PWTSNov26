@@ -81,3 +81,18 @@ test("Handling the DD developed using select tag", async ({page})=>{
 
 // Assignment - 2:
 // Complete the test case for DD - NON select - https://demoqa.com/select-menu
+
+test("Handling DD developed using NON select tag", async ({page})=>{
+    await page.goto("https://demoqa.com/select-menu")
+    await page.locator("#withOptGroup").click()
+
+    await page.getByText("A root option", {exact:true}).click()
+    await page.waitForTimeout(3000)
+
+
+    await page.locator("#withOptGroup").click()
+    await page.locator("#react-select-2-option-0-0").click()
+    await page.waitForTimeout(3000)
+
+
+})
